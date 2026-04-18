@@ -1,0 +1,257 @@
+import { useState, useEffect } from 'react';
+
+const education = [
+    {
+        university: "The Ohio State University",
+        degree: "B.S. in Computer Science & Engineering, Statistics",
+        gpa: "3.9 GPA",
+        start: 'August 2024',
+        expected: "Expected May 2027",
+        location: "Columbus, OH",
+        coursework: [
+            'Database Management',
+            'Software 1 & 2',
+            'Computer Networking',
+            "Fundamentals of Higher Math",
+            'Statistical Modeling for Discovery'
+        ]
+    }
+]
+
+const workExperience = [
+    {
+        title: 'Business Systems Analyst / Backend Developer Intern',
+        company: 'Marathon Petroleum',
+        startDate: 'August 2025',
+        endDate: 'December 2025',
+        location: 'Findlay, OH',
+        description: [
+            'Managed translation of business needs into technical specifications, leveraging Azure DevOps to track 6 enhancements',
+            'Developed new features in C# on ION\’s RightAngle platform, leading to $87,000 in cost savings',
+            'Created a Copilot Agent to streamline onboarding processes for new software engineers and business analysts'
+        ]
+    },
+    {
+        title: 'SAP Enterprise Resource Planning Intern',
+        company: 'Pfizer',
+        startDate: 'June 2025',
+        endDate: 'August 2025',
+        location: 'Collegeville, PA',
+        description: [
+            'Conducted research and gap analysis on LeanIX, examining 10+ functional areas for improvement opportunities',
+            'Assisted in developing a blood supply tracking app for external partners, reducing supply discrepancies by 20%',
+            'Collaborated with cross-functional teams on cloud migration strategy, analyzing 50+ system applications to accelerate enterprise modernization'
+        ]
+    },
+    {
+        title: 'Commercial Data Engineer Intern',
+        company: 'Fifth Third Bank',
+        startDate: 'May 2024',
+        endDate: 'August 2024',
+        location: 'Cincinnati, OH',
+        description: [
+            'Configured Snowflake databases and developed schemas for 25+ high-volume tables, increasing data accessibility',
+            'Spearheaded the design and implementation of data pipelines supporting commercial banking analytics',
+            'Streamlined data quality assurance procedures, ensuring 99% compliance'
+        ]
+    }
+];
+
+const leadership = [
+    {
+        title: 'Hackathon Coordinator',
+        organization: 'OHI/O',
+        startDate: 'January 2025',
+        endDate: 'Present',
+        location: 'Columbus, OH',
+        description: [
+            'Updated OHI/O website with 10+ events and news posts, ensuring accurate communication to 500+ monthly viewers',
+            'Managed LinkedIn presence, boosting engagement by 20% through targeted updates and professional content',
+            'Supported logistics and outreach for flagship events, contributing to 1,000+ participant engagement annually'
+        ]
+    },
+    {
+        title: 'Research Assistant',
+        organization: 'Center for Design and Manufacturing Excellence',
+        startDate: 'February 2025',
+        endDate: 'June 2025',
+        location: 'Columbus, OH',
+        description: [
+            'Advanced cybersecurity training programs for 200+ businesses, implementing strategies that strengthened digital resilience',
+            'Spearheaded outreach to businesses and associations, driving a 30% increase in program adoption',
+            'Designed and implemented cyber labs on network protection, providing 100+ participants with hands-on experience'
+        ]
+    },
+    {
+        title: 'Vice President',
+        organization: 'Olentangy Diversity Club',
+        startDate: 'October 2022',
+        endDate: 'May 2024',
+        location: 'Lewis Center, OH',
+        description: [
+            'Facilitated DEI workshops fostering discussions to cultivate an inclusive community environment',
+            'Organized large-scale events drawing 250+ attendees and strengthening campus engagement',
+            'Executed social media strategy that increased online presence by 300+ followers and improved visibility'
+        ]
+    }
+];
+
+const awards = [
+    'The Morrill Diversity Scholarship',
+    'IBM Thomas J. Watson Memorial Scholarship',
+    'Ohio Governor\’s Scholarship',
+    'Dean\’s List (2025)',
+    'Valedictorian'
+];
+
+const languages = [
+    'Java',
+    'Python',
+    'SQL',
+    'C++',
+    'C',
+    'C#',
+    'ABAP',
+    'PowerShell',
+    'MATLAB',
+    'HTML',
+    'CSS'
+];
+
+const frameworks = [
+    'ASP.NET',
+    'React',
+    'Node.js'
+];
+
+const skills = [
+    'Snowflake',
+    'Switchboard',
+    'Microsoft Suite',
+    'Power BI',
+    'Tableau',
+    'SAP ALM',
+    'Azure DevOps',
+    'Agile',
+    'Copilot Studio'
+];
+
+
+export default function Resume() {
+    return (
+        <section className="resume">
+
+            {/*Education*/}
+            <div className="resume-section">
+                <h2 className="resume-title">Education</h2>
+                {education.map((edu, index) => (
+                    <EducationCard key={index} edu={edu} />
+                ))}
+            </div>
+
+            {/*Job Experiences*/}
+            <div className="resume-section">
+                <h2 className="section-title">Work Experience</h2>
+                {workExperience.map((job, index) => (
+                    <WorkExperienceCard key={index} job ={job} />
+                ))}
+            </div>
+
+            {/*Leadership*/}
+            <div className="resume-section">
+                <h2 className="section-title">Leadership & Involvement</h2>
+                {leadership.map((role, index) => (
+                    <LeadershipCard key={index} role={role} />
+                ))}
+            </div>
+
+            {/*Awards*/}
+            <div className="resume-section">
+                <h2 className="section-title">Awards</h2>
+                {awards.map((award, index) => (
+                    <AwardItem key={index} award={award} />
+                ))}
+            </div>
+            
+            {/*Skills*/}
+            <div className="resume-section">
+                <h2 className="section-title">Skills</h2>
+                    <SkillGroup label="Languages" items={languages} />
+                    <SkillGroup label="Frameworks" items={frameworks} />
+                    <SkillGroup label="Tools" items={skills} />                    
+            </div>
+        </section>
+        
+    );
+}
+
+function WorkExperienceCard({ job }) {
+    return (
+        <div className='experience-card'>
+            <div className='exp-header'>
+                <span className='exp-title'>{job.title}</span>
+                <span className='exp-date'>{job.startDate} - {job.endDate}</span>
+            </div>
+            <p className="exp-company">{job.company} · {job.location}</p>
+            <ul className="exp-bullets">
+                {job.description.map((bullet, index) => (
+                    <li key={index}>{bullet}</li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+function LeadershipCard({ role }) {
+    return(
+        <div className="experience-card">
+            <div className="exp-header">
+                <span className='exp-title'>{role.title}</span>
+                <span className="exp-date">{role.startDate} - {role.endDate}</span>
+            </div>
+            <p className='exp-company'>{role.organization}</p>
+            <ul className='exp-bullets'>
+                {role.description.map((bullet, index) => (
+                    <li key={index}>{bullet}</li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+function EducationCard({ edu }) {
+    return (
+        <div className="edu">
+            <p className="edu-school">{edu.university}</p>
+            <p className="edu-degree">{edu.degree}</p>
+            <p className='edu-date'>{edu.start} - {edu.expected}</p>
+            <p className='edu-location'>{edu.location}</p>
+            {edu.gpa && <p className='edu-gpa'>{edu.gpa}</p>}
+            <div className="coursework">
+                {edu.coursework.map((course, index) => (
+                    <span key={index} className='skill-pill'>{course}</span>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function AwardItem( {award} ){
+    return(
+        <div className='award-item'>
+            <span className='award-icon'>🏅</span>
+            <p className='award-name'>{award}</p>
+        </div>
+    );
+}
+
+function SkillGroup( {label, items}) {
+    return (
+        <div className="skill-group">
+            <p className="skill-category">{label}</p>
+            {items.map((skill, index) => (
+                <span key={index} className="skill-pill">{skill}</span>
+            ))}
+        </div>
+    );
+}

@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+const LOGO_DEV_PUBLIC_KEY = 'pk_VpmxrAoMSMWm1Z3sQvi3zg';
+
 const education = [
     {
         university: "The Ohio State University",
@@ -8,6 +10,7 @@ const education = [
         start: 'August 2024',
         expected: "Expected May 2027",
         location: "Columbus, OH",
+        logo: `https://img.logo.dev/osu.edu?token=${LOGO_DEV_PUBLIC_KEY}`,
         coursework: [
             'Database Management',
             'Software 1 & 2',
@@ -16,24 +19,26 @@ const education = [
             'Statistical Modeling for Discovery'
         ]
     }
-]
+];
 
 const workExperience = [
     {
         title: 'Business Systems Analyst / Backend Developer Intern',
         company: 'Marathon Petroleum',
+        logo: `https://img.logo.dev/marathonpetroleum.com?token=${LOGO_DEV_PUBLIC_KEY}`,
         startDate: 'August 2025',
         endDate: 'December 2025',
         location: 'Findlay, OH',
         description: [
             'Managed translation of business needs into technical specifications, leveraging Azure DevOps to track 6 enhancements',
-            'Developed new features in C# on ION\’s RightAngle platform, leading to $87,000 in cost savings',
+            'Developed new features in C# on ION\'s RightAngle platform, leading to $87,000 in cost savings',
             'Created a Copilot Agent to streamline onboarding processes for new software engineers and business analysts'
         ]
     },
     {
         title: 'SAP Enterprise Resource Planning Intern',
         company: 'Pfizer',
+        logo: `https://img.logo.dev/pfizer.com?token=${LOGO_DEV_PUBLIC_KEY}`,
         startDate: 'June 2025',
         endDate: 'August 2025',
         location: 'Collegeville, PA',
@@ -46,6 +51,7 @@ const workExperience = [
     {
         title: 'Commercial Data Engineer Intern',
         company: 'Fifth Third Bank',
+        logo: `https://img.logo.dev/53.com?token=${LOGO_DEV_PUBLIC_KEY}`,
         startDate: 'May 2024',
         endDate: 'August 2024',
         location: 'Cincinnati, OH',
@@ -61,6 +67,7 @@ const leadership = [
     {
         title: 'Hackathon Coordinator',
         organization: 'OHI/O',
+        logo: `https://img.logo.dev/osu.edu?token=${LOGO_DEV_PUBLIC_KEY}`,
         startDate: 'January 2025',
         endDate: 'Present',
         location: 'Columbus, OH',
@@ -73,6 +80,7 @@ const leadership = [
     {
         title: 'Research Assistant',
         organization: 'Center for Design and Manufacturing Excellence',
+        logo: `https://img.logo.dev/osu.edu?token=${LOGO_DEV_PUBLIC_KEY}`,
         startDate: 'February 2025',
         endDate: 'June 2025',
         location: 'Columbus, OH',
@@ -85,6 +93,7 @@ const leadership = [
     {
         title: 'Vice President',
         organization: 'Olentangy Diversity Club',
+        logo: `https://img.logo.dev/olentangy.k12.oh.us?token=${LOGO_DEV_PUBLIC_KEY}`,
         startDate: 'October 2022',
         endDate: 'May 2024',
         location: 'Lewis Center, OH',
@@ -99,159 +108,172 @@ const leadership = [
 const awards = [
     'The Morrill Diversity Scholarship',
     'IBM Thomas J. Watson Memorial Scholarship',
-    'Ohio Governor\’s Scholarship',
-    'Dean\’s List (2025)',
+    'Ohio Governor\'s Scholarship',
+    'Dean\'s List (2025)',
     'Valedictorian'
 ];
 
-const languages = [
-    'Java',
-    'Python',
-    'SQL',
-    'C++',
-    'C',
-    'C#',
-    'ABAP',
-    'PowerShell',
-    'MATLAB',
-    'HTML',
-    'CSS'
-];
-
-const frameworks = [
-    'ASP.NET',
-    'React',
-    'Node.js'
-];
-
-const skills = [
-    'Snowflake',
-    'Switchboard',
-    'Microsoft Suite',
-    'Power BI',
-    'Tableau',
-    'SAP ALM',
-    'Azure DevOps',
-    'Agile',
-    'Copilot Studio'
-];
-
+const languages = ['Java', 'Python', 'SQL', 'C++', 'C', 'C#', 'ABAP', 'PowerShell', 'MATLAB', 'HTML', 'CSS'];
+const frameworks = ['ASP.NET', 'React', 'Node.js'];
+const skills = ['Snowflake', 'Switchboard', 'Microsoft Suite', 'Power BI', 'Tableau', 'SAP ALM', 'Azure DevOps', 'Agile', 'Copilot Studio'];
 
 export default function Resume() {
-    return (
-        <section className="resume">
+  return (
+    <section className="resume">
 
-            {/*Education*/}
-            <div className="resume-section">
-                <h2 className="resume-title">Education</h2>
-                {education.map((edu, index) => (
-                    <EducationCard key={index} edu={edu} />
-                ))}
-            </div>
+      <div className="resume-header">
+        <span className="resume-tag">My Background</span>
+        <h1 className="resume-title">Experience & Education</h1>
+      </div>
 
-            {/*Job Experiences*/}
-            <div className="resume-section">
-                <h2 className="section-title">Work Experience</h2>
-                {workExperience.map((job, index) => (
-                    <WorkExperienceCard key={index} job ={job} />
-                ))}
-            </div>
+      <div className="resume-section navy navy-top">
+        <h2 className="section-title">Education</h2>
+        {education.map((edu, index) => (
+          <EducationCard key={index} edu={edu} />
+        ))}
+      </div>
 
-            {/*Leadership*/}
-            <div className="resume-section">
-                <h2 className="section-title">Leadership & Involvement</h2>
-                {leadership.map((role, index) => (
-                    <LeadershipCard key={index} role={role} />
-                ))}
-            </div>
+      <div className="resume-section cream">
+        <h2 className="section-title">Work Experience</h2>
+        {workExperience.map((job, index) => (
+          <WorkExperienceCard key={index} job={job} />
+        ))}
+      </div>
 
-            {/*Awards*/}
-            <div className="resume-section">
-                <h2 className="section-title">Awards</h2>
-                {awards.map((award, index) => (
-                    <AwardItem key={index} award={award} />
-                ))}
-            </div>
-            
-            {/*Skills*/}
-            <div className="resume-section">
-                <h2 className="section-title">Skills</h2>
-                    <SkillGroup label="Languages" items={languages} />
-                    <SkillGroup label="Frameworks" items={frameworks} />
-                    <SkillGroup label="Tools" items={skills} />                    
-            </div>
-        </section>
-        
-    );
+      <div className="resume-section orange">
+        <h2 className="section-title">Leadership & Involvement</h2>
+        {leadership.map((role, index) => (
+          <LeadershipCard key={index} role={role} />
+        ))}
+      </div>
+
+      <div className="resume-section cream">
+        <h2 className="section-title">Awards</h2>
+        {awards.map((award, index) => (
+          <AwardItem key={index} award={award} />
+        ))}
+      </div>
+
+      <div className="resume-section navy">
+        <h2 className="section-title">Skills</h2>
+        <SkillGroup label="Languages"  items={languages} />
+        <SkillGroup label="Frameworks" items={frameworks} />
+        <SkillGroup label="Tools"      items={skills} />
+      </div>
+
+    </section>
+    
+  );
 }
 
 function WorkExperienceCard({ job }) {
-    return (
-        <div className='experience-card'>
-            <div className='exp-header'>
-                <span className='exp-title'>{job.title}</span>
-                <span className='exp-date'>{job.startDate} - {job.endDate}</span>
-            </div>
-            <p className="exp-company">{job.company} · {job.location}</p>
-            <ul className="exp-bullets">
-                {job.description.map((bullet, index) => (
-                    <li key={index}>{bullet}</li>
-                ))}
-            </ul>
+  return (
+    <div className="experience-card">
+      <div className="exp-card-header">
+        <div className="exp-card-left">
+          <div className="exp-header">
+            <span className="exp-title">{job.title}</span>
+            <span className="exp-date">{job.startDate} – {job.endDate}</span>
+          </div>
+          <p className="exp-company">{job.company} · {job.location}</p>
         </div>
-    );
+        {job.logo && (
+          <img
+            src={job.logo}
+            alt={job.company}
+            className="company-logo"
+            onError={e => e.target.style.display = 'none'}
+          />
+        )}
+      </div>
+      <ul className="exp-bullets">
+        {job.description.map((bullet, index) => (
+          <li key={index}>{bullet}</li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function LeadershipCard({ role }) {
-    return(
-        <div className="experience-card">
-            <div className="exp-header">
-                <span className='exp-title'>{role.title}</span>
-                <span className="exp-date">{role.startDate} - {role.endDate}</span>
-            </div>
-            <p className='exp-company'>{role.organization}</p>
-            <ul className='exp-bullets'>
-                {role.description.map((bullet, index) => (
-                    <li key={index}>{bullet}</li>
-                ))}
-            </ul>
+  return (
+    <div className="experience-card">
+      <div className="exp-card-header">
+        <div className="exp-card-left">
+          <div className="exp-header">
+            <span className="exp-title">{role.title}</span>
+            <span className="exp-date">{role.startDate} – {role.endDate}</span>
+          </div>
+          <p className="exp-company">{role.organization} · {role.location}</p>
         </div>
-    );
+        {role.logo && (
+          <img
+            src={role.logo}
+            alt={role.organization}
+            className="company-logo"
+            onError={e => e.target.style.display = 'none'}
+          />
+        )}
+      </div>
+      <ul className="exp-bullets">
+        {role.description.map((bullet, index) => (
+          <li key={index}>{bullet}</li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function EducationCard({ edu }) {
-    return (
-        <div className="edu">
-            <p className="edu-school">{edu.university}</p>
-            <p className="edu-degree">{edu.degree}</p>
-            <p className='edu-date'>{edu.start} - {edu.expected}</p>
-            <p className='edu-location'>{edu.location}</p>
-            {edu.gpa && <p className='edu-gpa'>{edu.gpa}</p>}
-            <div className="coursework">
-                {edu.coursework.map((course, index) => (
-                    <span key={index} className='skill-pill'>{course}</span>
-                ))}
-            </div>
+  return (
+    <div className="edu-card">
+      <div>
+        <p className="edu-school">{edu.university}</p>
+        <p className="edu-degree">{edu.degree}</p>
+        <p className="edu-date">{edu.start} – {edu.expected}</p>
+        <p className="edu-location">{edu.location}</p>
+        <div className="coursework">
+          {edu.coursework.map((course, index) => (
+            <span key={index} className="skill-pill">{course}</span>
+          ))}
         </div>
-    );
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '12px' }}>
+        {edu.logo && (
+          <img
+            src={edu.logo}
+            alt={edu.university}
+            className="company-logo"
+            onError={e => e.target.style.display = 'none'}
+          />
+        )}
+        {edu.gpa && (
+          <div>
+            <p className="edu-gpa">{edu.gpa.replace(' GPA', '')}</p>
+            <p className="edu-gpa-label">GPA</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
 
-function AwardItem( {award} ){
-    return(
-        <div className='award-item'>
-            <span className='award-icon'>🏅</span>
-            <p className='award-name'>{award}</p>
-        </div>
-    );
+function AwardItem({ award }) {
+  return (
+    <div className="award-item">
+      <span className="award-icon">🏅</span>
+      <p className="award-name">{award}</p>
+    </div>
+  );
 }
 
-function SkillGroup( {label, items}) {
-    return (
-        <div className="skill-group">
-            <p className="skill-category">{label}</p>
-            {items.map((skill, index) => (
-                <span key={index} className="skill-pill">{skill}</span>
-            ))}
-        </div>
-    );
+function SkillGroup({ label, items }) {
+  return (
+    <div className="skill-group">
+      <p className="skill-category">{label}</p>
+      {items.map((skill, index) => (
+        <span key={index} className="skill-pill">{skill}</span>
+      ))}
+    </div>
+  );
 }

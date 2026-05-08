@@ -6,7 +6,7 @@ const homeData = {
   badge: 'Morrill Scholar',
   tagline: 'Proud Morrill Scholar and Computer Engineer',
   bio: 'A Computer Science & Engineering student at Ohio State — interning at Fortune 500 companies, building cool things, and always learning.',
-  photo: 'public/PersonalPhoto.jpg',
+  photo: '/PersonalPhoto.jpg',
   highlights: [
     { icon: '💼', title: '3 Internships', desc: 'Marathon Petroleum, Pfizer, and Fifth Third Bank' },
     { icon: '🏅', title: 'Morrill Scholar', desc: 'Merit based scholarship at Ohio State University' },

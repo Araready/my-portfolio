@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import useScrollReveal from '../hooks/useScrollReveal';
 
 const LOGO_DEV_PUBLIC_KEY = 'pk_VpmxrAoMSMWm1Z3sQvi3zg';
 
@@ -118,51 +119,57 @@ const frameworks = ['ASP.NET', 'React', 'Node.js'];
 const skills = ['Snowflake', 'Switchboard', 'Microsoft Suite', 'Power BI', 'Tableau', 'SAP ALM', 'Azure DevOps', 'Agile', 'Copilot Studio'];
 
 export default function Resume() {
-  return (
-    <section className="resume">
+    const headerRef = useScrollReveal();
+    const eduRef = useScrollReveal();
+    const workRef = useScrollReveal();
+    const leadRef = useScrollReveal();
+    const awardRef = useScrollReveal();
+    const skillRef = useScrollReveal();
 
-      <div className="resume-header">
-        <span className="resume-tag">My Background</span>
-        <h1 className="resume-title">Experience & Education</h1>
-      </div>
+    return (
+        <section className="resume">
 
-      <div className="resume-section navy navy-top">
-        <h2 className="section-title">Education</h2>
-        {education.map((edu, index) => (
-          <EducationCard key={index} edu={edu} />
-        ))}
-      </div>
+        <div ref={headerRef} className="resume-header reveal">
+            <span className="resume-tag">My Background</span>
+            <h1 className="resume-title">Experience & Education</h1>
+        </div>
 
-      <div className="resume-section cream">
-        <h2 className="section-title">Work Experience</h2>
-        {workExperience.map((job, index) => (
-          <WorkExperienceCard key={index} job={job} />
-        ))}
-      </div>
+        <div ref={eduRef} className="resume-section navy navy-top reveal reveal-delay-1">
+            <h2 className="section-title">Education</h2>
+            {education.map((edu, index) => (
+            <EducationCard key={index} edu={edu} />
+            ))}
+        </div>
 
-      <div className="resume-section orange">
-        <h2 className="section-title">Leadership & Involvement</h2>
-        {leadership.map((role, index) => (
-          <LeadershipCard key={index} role={role} />
-        ))}
-      </div>
+        <div ref={workRef} className="resume-section cream reveal reveal-delay-2">
+            <h2 className="section-title">Work Experience</h2>
+            {workExperience.map((job, index) => (
+            <WorkExperienceCard key={index} job={job} />
+            ))}
+        </div>
 
-      <div className="resume-section cream">
-        <h2 className="section-title">Awards</h2>
-        {awards.map((award, index) => (
-          <AwardItem key={index} award={award} />
-        ))}
-      </div>
+        <div ref={leadRef} className="resume-section orange reveal reveal-delay-2">
+            <h2 className="section-title">Leadership & Involvement</h2>
+            {leadership.map((role, index) => (
+            <LeadershipCard key={index} role={role} />
+            ))}
+        </div>
 
-      <div className="resume-section navy">
-        <h2 className="section-title">Skills</h2>
-        <SkillGroup label="Languages"  items={languages} />
-        <SkillGroup label="Frameworks" items={frameworks} />
-        <SkillGroup label="Tools"      items={skills} />
-      </div>
+        <div ref={awardRef} className="resume-section cream reveal reveal-delay-3">
+            <h2 className="section-title">Awards</h2>
+            {awards.map((award, index) => (
+            <AwardItem key={index} award={award} />
+            ))}
+        </div>
 
-    </section>
-    
+        <div ref={skillRef} className="resume-section navy reveal reveal-delay-4">
+            <h2 className="section-title">Skills</h2>
+            <SkillGroup label="Languages"  items={languages} />
+            <SkillGroup label="Frameworks" items={frameworks} />
+            <SkillGroup label="Tools"      items={skills} />
+        </div>
+
+    </section>    
   );
 }
 

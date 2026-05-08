@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import useScrollReveal from '../hooks/useScrollReveal';
 
 const moments = [
 
@@ -51,6 +52,8 @@ const years = [...new Set(moments.map(m => m.year))].sort((a, b) => b - a);
 export default function Moments() {
 
     const [activeFilter, setActiveFilter] = useState('All');
+    const headerRef = useScrollReveal();
+    const filterRef = useScrollReveal();
 
     // derived from moments — recalculated whenever activeFilter changes
     // .filter() keeps only items where the condition is true
@@ -61,13 +64,13 @@ export default function Moments() {
     return (
         <section className="moments">
 
-            <div className="moments-header">
+            <div ref={headerRef} className="moments-header reveal">
                 <span className="moments-tag">My Story</span>
                 <h1 className="moments-title">Moments that shaped me.</h1>
             </div>
 
             {/* FILTER BUTTONS */}
-            <div className="filters">
+            <div ref={filterRef} className="filters reveal reveal-delay-1">
                 {categories.map((category, index) => (
                     <button
                         key={index}
@@ -103,23 +106,34 @@ export default function Moments() {
     );
 }
 
-function MomentCard({ moment }) {
+function YearGroup({ year, moments }) {
+    const ref = useScrollReveal();
     return (
-        <div className="moment-card">
+        <div ref={ref} className="year-group reveal">
+            <p className="year-label">{year}</p>
+            {moments.map((moment, i) => (
+                <MomentCard key={i} moment={moment} index={i} />
+            ))}
+        </div>
+    );
+}
 
-            {/* photo if it exists, emoji if it doesn't */}
+function MomentCard({ moment, index }) {
+    const ref = useScrollReveal();
+    const delay = index > 0 ? `reveal-delay-${Math.min(index, 5)}` : '';
+
+    return (
+        <div ref={ref} className={`moment-card reveal ${delay}`}>
             {moment.photo
                 ? <img src={moment.photo} alt={moment.title} className="moment-photo" />
                 : <div className="moment-photo moment-emoji">{moment.emoji}</div>
             }
-
             <div className="moment-info">
                 <p className="moment-category">{moment.category}</p>
                 <p className="moment-title">{moment.title}</p>
                 <p className="moment-desc">{moment.description}</p>
                 <p className="moment-date">{moment.date}</p>
             </div>
-
         </div>
     );
 }
